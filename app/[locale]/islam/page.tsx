@@ -37,7 +37,7 @@ export default function IslamPage() {
   const active: SectionId | 'topics' | null = topicId ? 'topics' : SECTIONS.find((s) => s.id === hash)?.id ?? null;
 
   // One grid for everything: the four main sections, then the supplication topics.
-  const cards = [
+  const allCards = [
     ...SECTIONS.map(({ id, icon, tint }) => ({ key: id, hash: id, icon, tint, selected: active === id, title: t(`categories.${id}.title`), desc: t(`categories.${id}.desc`) })),
     ...TOPICS.map((tp) => ({
       key: `topic-${tp.id}`, hash: `topic-${tp.id}`, icon: TOPIC_ICONS[tp.id], tint: TOPIC_COLORS[tp.id], selected: topicId === tp.id,
@@ -45,6 +45,16 @@ export default function IslamPage() {
       desc: t('topics.countOf', { n: tp.chapters.reduce((n, id) => n + CHAPTERS[id].items.length, 0) }),
     })),
   ];
+  // The foundations come first (pillars of Islam), then the cards follow the order of a Muslim's day:
+  // waking → wudu → mosque → prayer → morning adhkar → dress, leave home, eat, travel, meet people, deal with money
+  // → evening adhkar → life events → miscellaneous.
+  const ORDER = [
+    'pillars',
+    'topic-sleep', 'topic-wudu', 'topic-mosque', 'topic-prayer', 'salah', 'morning',
+    'topic-clothes', 'topic-home', 'topic-food', 'topic-travel', 'topic-social', 'topic-money', 'evening',
+    'topic-hard', 'topic-sickness', 'topic-marriage', 'topic-children', 'topic-hajj', 'topic-misc',
+  ];
+  const cards = ORDER.map((k) => allCards.find((c) => c.key === k)).filter((c): c is (typeof allCards)[number] => Boolean(c));
 
   // Scroll straight to the content (title + cards) whenever the section OR the topic changes
   // (switching between topics keeps `active` unchanged, so the topic id must be part of the key).
@@ -53,6 +63,14 @@ export default function IslamPage() {
     if (!viewKey) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     contentRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    // Centre the active chip inside the sticky bar (horizontal scroll of the bar only — never the page, which would cancel the scroll above).
+    const chip = document.querySelector<HTMLElement>('[data-chip-active="true"]');
+    const bar = chip?.parentElement;
+    if (chip && bar) {
+      const c = chip.getBoundingClientRect();
+      const b = bar.getBoundingClientRect();
+      bar.scrollBy({ left: c.left + c.width / 2 - (b.left + b.width / 2), behavior: reduce ? 'auto' : 'smooth' });
+    }
   }, [viewKey]);
 
   const scrollToCategories = (e: React.MouseEvent) => {
@@ -125,20 +143,24 @@ export default function IslamPage() {
               </ol>
             </nav>
 
-            {/* Quick switch between the four sections */}
-            <div role="group" aria-label={t('categories.tabs')} className="flex gap-1.5 flex-wrap mb-8">
-              {SECTIONS.map(({ id }) => (
-                <button key={id} type="button" onClick={() => setHash(id)} aria-pressed={active === id}
-                  className="px-4 py-2 rounded-xl text-sm font-semibold transition-colors cursor-pointer"
-                  style={active === id
-                    ? { background: '#0b5d4b', color: '#fff', border: '1px solid #0b5d4b' }
-                    : { background: 'var(--qt-surface)', color: 'var(--qt-ink)', border: '1px solid var(--qt-line)' }}>
-                  {t(`categories.${id}.title`)}
-                </button>
-              ))}
+            {/* Sticky bar: every section/topic, in the same daily order as the cards; scrolls sideways */}
+            <div className="sticky top-16 z-40 -mx-4 sm:-mx-5 px-4 sm:px-5 py-2 mb-6 backdrop-blur"
+              style={{ background: 'color-mix(in srgb, var(--qt-bg) 94%, transparent)', borderBottom: '1px solid var(--qt-line)' }}>
+              <div role="group" aria-label={t('categories.tabs')} className="flex gap-1.5 overflow-x-auto pb-1">
+                {cards.map((c) => (
+                  <button key={c.key} type="button" onClick={() => setHash(c.hash)} aria-pressed={c.selected} data-chip-active={c.selected ? 'true' : undefined}
+                    className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                    style={c.selected
+                      ? { background: c.tint, color: '#fff', border: `1px solid ${c.tint}` }
+                      : { background: 'var(--qt-surface)', color: 'var(--qt-ink)', border: '1px solid var(--qt-line)' }}>
+                    <c.icon size={15} aria-hidden="true" />
+                    {c.title}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <div ref={contentRef} className="scroll-mt-20">
+            <div ref={contentRef} className="scroll-mt-32">
               {active === 'pillars' && <PillarsOfIslam />}
               {active === 'salah' && <SalahPillars />}
               {active === 'morning' && <AdhkarReader period="morning" />}

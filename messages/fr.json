@@ -95,7 +95,7 @@
     "hero": {
       "eyebrow": "Apprentissage islamique",
       "title": "Apprends ta religion",
-      "subtitle": "Apprends les bases de l’islam, les piliers de la prière, et garde tes invocations quotidiennes (adhkar).",
+      "subtitle": "Apprends les bases de l’islam, et garde tes invocations quotidiennes (adhkar).",
       "cta": "Commencer"
     },
     "breadcrumb": {
@@ -294,7 +294,8 @@
         "hajj": "Hajj et Omra",
         "wudu": "Ablutions",
         "mosque": "Mosquée",
-        "misc": "Invocations diverses"
+        "misc": "Invocations diverses",
+        "sleep": "Sommeil et réveil"
       },
       "chapters": {
         "4": "En entrant aux toilettes",

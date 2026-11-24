@@ -95,7 +95,7 @@
     "hero": {
       "eyebrow": "Islamic Learning",
       "title": "Learn Your Religion",
-      "subtitle": "Learn the basics of Islam, the pillars of prayer, and keep up with your daily adhkar.",
+      "subtitle": "Learn the basics of Islam, and keep up with your daily adhkar.",
       "cta": "Start learning"
     },
     "breadcrumb": {
@@ -294,7 +294,8 @@
         "hajj": "Hajj & Umrah",
         "wudu": "Wudu (ablution)",
         "mosque": "Mosque",
-        "misc": "Various supplications"
+        "misc": "Various supplications",
+        "sleep": "Sleep & waking"
       },
       "chapters": {
         "4": "Entering the toilet",

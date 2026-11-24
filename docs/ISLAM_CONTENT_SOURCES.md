@@ -58,3 +58,9 @@ Full text of Jāmi' al-Tirmidhī 2516 (narrated by Ibn 'Abbās), checked against
   Topics «Study» and «Lost items» (seen in the reference app) have no chapter in Hisn al-Muslim, so they were not invented.
 - **References:** every item cites its book chapter («حصن المسلم، باب …») and is flagged `review: true` — **hadith numbers/gradings were not yet verified
   for these 158 items** (unlike the morning/evening adhkar). The en/fr chapter titles are navigation labels translated for this site (review welcome).
+
+## Topics order and «Sleep & waking» (v4)
+- **New card «النوم والاستيقاظ»:** chapters moved out of «أدعية مختلفة»: sleep (ch. 2), turning over at night (29), fear in sleep (30), dreams (31), waking up (3) — shown in the order of the night.
+- **Card order follows a Muslim's day** (presentation only): sleep & waking → wudu → mosque → prayer → prayer pillars → morning adhkar → clothes → home → food → travel → social → money → evening adhkar → hard times → sickness → marriage → children → Hajj & Umrah → miscellaneous → pillars of Islam.
+- **Sticky bar** under the site header lists all cards in the same order (scrolls sideways; the current one is highlighted).
+- **Typography:** tatweel/kashida characters (ـ, U+0640) that the digital source inserts to stretch some words («أَسْـــأَلُكَ») were removed from the supplication texts — a purely typographic cleanup; no letter or diacritic was changed.
