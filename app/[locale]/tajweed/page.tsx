@@ -1,5 +1,6 @@
 'use client';
 
+import AnimatedWords from '@/components/motion/AnimatedWords';
 import { readableOn, textTone } from '@/lib/contrast';
 import PageIcon from '@/components/shared/PageIcon';
 import { BookOpenText } from 'lucide-react';
@@ -240,19 +241,19 @@ export default function TajweedPage() {
 
         <div className="text-center mb-10">
           <PageIcon icon={BookOpenText} />
-          <h1 className="text-3xl font-bold" style={{color: '#0b5d4b'}}>{t.title}</h1>
+          <h1 className="text-3xl font-bold" style={{color: '#0b5d4b'}}><AnimatedWords text={t.title} /></h1>
           <p className="text-gray-400 mt-2">{t.subtitle}</p>
         </div>
 
         {!selected ? (
           // قائمة القواعد
           <div className="grid md:grid-cols-2 gap-4">
-            {rules.map(rule => (
+            {rules.map((rule, idx) => (
               <div
                 key={rule.id}
                 onClick={() => setSelectedRule(rule.id)}
-                className="bg-white rounded-3xl p-6 cursor-pointer transition hover:scale-105 shadow-md"
-                style={{border: `1px solid ${rule.color}`}}
+                className="stagger-item bg-white rounded-3xl p-6 cursor-pointer transition hover:scale-105 shadow-md"
+                style={{border: `1px solid ${rule.color}`, '--i': Math.min(idx, 10)} as React.CSSProperties}
               >
                 <div className="flex items-center gap-4 mb-3">
                   <span className="text-4xl">{rule.icon}</span>
@@ -286,9 +287,9 @@ export default function TajweedPage() {
               ← {t.back}
             </button>
 
-            <div className="bg-white rounded-3xl shadow-xl p-8" style={{border: `1px solid ${selected.color}`}}>
+            <div className="fade-up bg-white rounded-3xl shadow-xl p-8" style={{border: `1px solid ${selected.color}`}}>
               <div className="text-center mb-8">
-                <div className="text-6xl mb-4">{selected.icon}</div>
+                <div className="icon-pop text-6xl mb-4">{selected.icon}</div>
                 <h2 className="text-3xl font-bold mb-2" style={{color: textTone(selected.color)}}>
                   {locale === 'ar' ? selected.nameAr : locale === 'fr' ? selected.nameFr : selected.nameEn}
                 </h2>

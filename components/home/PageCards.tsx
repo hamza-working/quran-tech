@@ -30,12 +30,12 @@ export default function PageCards() {
   return (
     <section className="py-16 px-4" aria-labelledby="page-cards-heading">
       <div className="max-w-6xl mx-auto">
-        <h2 id="page-cards-heading" className="text-3xl md:text-4xl font-bold text-center mb-3" style={{ color: '#0b5d4b' }}>
+        <h2 id="page-cards-heading" data-reveal className="text-3xl md:text-4xl font-bold text-center mb-3" style={{ color: '#0b5d4b' }}>
           {t('pages_heading')}
         </h2>
         <p className="text-center mb-10 max-w-xl mx-auto" style={{ color: 'var(--qt-muted)' }}>{t('pages_subtitle')}</p>
 
-        <ul className={`grid gap-4 grid-cols-1 sm:grid-cols-2 ${PAGES.length % 5 === 0 ? 'lg:grid-cols-5' : PAGES.length % 3 === 0 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
+        <ul data-reveal data-reveal-stagger className={`grid gap-4 grid-cols-1 sm:grid-cols-2 ${PAGES.length % 5 === 0 ? 'lg:grid-cols-5' : PAGES.length % 3 === 0 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
           {PAGES.map(({ id, href, icon: Icon, label, color }) => (
             <li key={id}>
               <Link href={`/${locale}${href}`} className="card-premium h-full p-5 flex flex-col gap-3 text-start" style={tintedCard(color)}>

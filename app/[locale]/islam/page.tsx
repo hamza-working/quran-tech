@@ -103,8 +103,8 @@ export default function IslamPage() {
             {t('categories.heading')}
           </h2>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label={t('categories.tabs')}>
-            {cards.map((c) => (
-              <li key={c.key}>
+            {cards.map((c, idx) => (
+              <li key={c.key} className="stagger-item" style={{ '--i': idx } as React.CSSProperties}>
                 <button
                   type="button"
                   onClick={() => setHash(c.hash)}

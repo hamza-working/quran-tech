@@ -1,0 +1,68 @@
+diff --git a/app/[locale]/technology/page.tsx b/app/[locale]/technology/page.tsx
+index bf12465..45f4d78 100644
+--- a/app/[locale]/technology/page.tsx
++++ b/app/[locale]/technology/page.tsx
+@@ -1,5 +1,6 @@
+ 'use client';
+ 
++import AnimatedWords from '@/components/motion/AnimatedWords';
+ import { useState } from 'react';
+ import { useLocale } from 'next-intl';
+ import Navbar from '@/components/shared/Navbar';
+@@ -224,22 +225,24 @@ export default function TechnologyPage() {
+       <div className="max-w-6xl mx-auto px-4 py-12">
+ 
+         <div className="text-center mb-10">
+-          <div className="text-5xl mb-3">💻</div>
+-          <h1 className="text-3xl font-bold" style={{color: '#0b5d4b'}}>{t.title}</h1>
++          <div className="icon-pop text-5xl mb-3">💻</div>
++          <h1 className="text-3xl font-bold" style={{color: '#0b5d4b'}}><AnimatedWords text={t.title} /></h1>
+           <p className="text-gray-400 mt-2">{t.subtitle}</p>
+         </div>
+ 
+         {/* تبويبات الأقسام */}
+         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+-          {sections.map(section => (
++          {sections.map((section, si) => (
+             <button
+               key={section.id}
+               onClick={() => { setActiveSection(section.id); setActiveLesson(0); }}
+-              className="rounded-2xl p-4 text-center transition hover:scale-105 font-bold"
+-              style={activeSection === section.id
+-                ? {background: section.color, color: 'white', border: `1px solid ${section.color}`}
+-                : {background: 'white', color: section.color, border: `1px solid ${section.color}`}
+-              }
++              className="stagger-item rounded-2xl p-4 text-center transition hover:scale-105 font-bold"
++              style={{
++                ...(activeSection === section.id
++                  ? {background: section.color, color: 'white', border: `1px solid ${section.color}`}
++                  : {background: 'white', color: section.color, border: `1px solid ${section.color}`}),
++                '--i': si,
++              } as React.CSSProperties}
+             >
+               <div className="text-3xl mb-1">{section.icon}</div>
+               <div className="text-xs">
+@@ -263,11 +266,12 @@ export default function TechnologyPage() {
+                 <button
+                   key={i}
+                   onClick={() => setActiveLesson(i)}
+-                  className="w-full p-4 text-right border-b flex items-center gap-3 transition hover:opacity-80"
++                  className="stagger-item w-full p-4 text-right border-b flex items-center gap-3 transition hover:opacity-80"
+                   style={{
+                     borderColor: '#f0f0f0',
+                     background: activeLesson === i ? `${currentSection.color}15` : 'white',
+-                  }}
++                    '--i': i,
++                  } as React.CSSProperties}
+                 >
+                   <span className="text-2xl">{lesson.icon}</span>
+                   <span className="text-sm font-bold" style={{color: activeLesson === i ? currentSection.color : '#374151'}}>
+@@ -280,7 +284,7 @@ export default function TechnologyPage() {
+ 
+           {/* محتوى الدرس */}
+           <div className="md:col-span-2">
+-            <div className="bg-white rounded-3xl shadow-md p-6" style={{border: `1px solid ${currentSection.color}`}}>
++            <div key={`${activeSection}-${activeLesson}`} className="fade-up bg-white rounded-3xl shadow-md p-6" style={{border: `1px solid ${currentSection.color}`}}>
+               <div className="flex items-center gap-3 mb-6">
+                 <span className="text-4xl">{currentSection.lessons[activeLesson].icon}</span>
+                 <h2 className="text-xl font-bold" style={{color: currentSection.color}}>

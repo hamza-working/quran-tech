@@ -6,6 +6,10 @@ import Navbar from '@/components/shared/Navbar';
 import AudioPlayer from '@/components/quran/AudioPlayer';
 import Logo from '@/components/shared/Logo';
 import PageCards from '@/components/home/PageCards';
+import AnimatedWords from '@/components/motion/AnimatedWords';
+import FloatingOrnaments from '@/components/motion/FloatingOrnaments';
+import Magnetic from '@/components/motion/Magnetic';
+import CountUp from '@/components/motion/CountUp';
 
 export default function HomePage() {
   const t = useTranslations('home');
@@ -220,19 +224,20 @@ return (
 
       {/* Hero Section */}
       <section className="qt-keep islamic-pattern text-white relative overflow-hidden">
-        <div className="max-w-4xl mx-auto px-5 py-16 md:py-24 text-center">
+        <FloatingOrnaments />
+        <div className="relative z-10 max-w-4xl mx-auto px-5 py-16 md:py-24 text-center">
           <div className="fade-up flex justify-center mb-6" aria-hidden="true">
-            <Logo size={56} />
+            <span className="spin-slow"><Logo size={56} /></span>
           </div>
 
-          <h1 className="fade-up text-3xl sm:text-4xl md:text-5xl font-bold mb-5" style={{color: '#f3eddc'}}>
-            {t('title')}
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-5" style={{color: '#f3eddc'}}>
+            <AnimatedWords text={t('title')} />
           </h1>
 
           {/* Slogan (unchanged text, from t('subtitle')) */}
-          <p className="fade-up-2 text-xl sm:text-2xl md:text-3xl leading-relaxed max-w-3xl mx-auto mb-8"
+          <p className="text-xl sm:text-2xl md:text-3xl leading-relaxed max-w-3xl mx-auto mb-8"
             style={{color: '#e6d3a0', fontFamily: 'var(--qt-font-display)', fontWeight: 600}}>
-            {t('subtitle')}
+            <AnimatedWords text={t('subtitle')} delay={260} />
           </p>
 
           <div className="fade-up-2 divider-ornament max-w-xs mx-auto mb-8" aria-hidden="true"><span>✦</span></div>
@@ -254,12 +259,16 @@ return (
           </figure>
 
           <div className="fade-up-3 flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
-            <Link href="register" className="btn-gold text-base md:text-lg">
-              {t('cta_register')}
-            </Link>
-            <Link href="program" className="btn-ghost text-base md:text-lg">
-              {t('cta_program')}
-            </Link>
+            <Magnetic className="flex sm:inline-flex">
+              <Link href="register" className="btn-gold text-base md:text-lg w-full">
+                {t('cta_register')}
+              </Link>
+            </Magnetic>
+            <Magnetic className="flex sm:inline-flex">
+              <Link href="program" className="btn-ghost text-base md:text-lg w-full">
+                {t('cta_program')}
+              </Link>
+            </Magnetic>
           </div>
         </div>
       </section>
@@ -273,7 +282,7 @@ return (
             { number: '3', label: t('stats_levels') },
           ].map((stat, i) => (
             <div key={i} className="card-premium p-5 md:p-6">
-              <div className="text-3xl md:text-4xl font-bold" style={{color: '#0b5d4b', fontFamily: 'var(--qt-font-display)'}}>{stat.number}</div>
+              <div className="text-3xl md:text-4xl font-bold" style={{color: '#0b5d4b', fontFamily: 'var(--qt-font-display)'}}><CountUp value={stat.number} /></div>
               <div className="text-gray-500 text-xs md:text-sm mt-1">{stat.label}</div>
             </div>
           ))}
@@ -283,10 +292,10 @@ return (
       {/* المسارات التعليمية */}
       <section className="py-16 px-4">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-10" style={{color: '#0b5d4b'}}>
+          <h2 data-reveal className="text-3xl md:text-4xl font-bold text-center mb-10" style={{color: '#0b5d4b'}}>
             {t('tracks_title')}
           </h2>
-          <div className="grid md:grid-cols-2 gap-8">
+          <div data-reveal data-reveal-stagger className="grid md:grid-cols-2 gap-8">
             <div className="rounded-2xl p-8 border-2" style={{background: '#eaf2ed', borderColor: '#0b5d4b'}}>
               <div className="text-4xl mb-4">📖</div>
               <h3 className="text-xl font-bold mb-3" style={{color: '#0b5d4b'}}>
@@ -320,7 +329,7 @@ return (
       
       {/* مشغل الصوت */}
       <section className="py-16 px-4" style={{background: '#eaf2ed'}}>
-        <div className="max-w-4xl mx-auto text-center">
+        <div data-reveal className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl font-bold mb-4" style={{color: '#0b5d4b'}}>
             {t('listen_title')}
           </h2>
@@ -331,7 +340,7 @@ return (
 
       {/* مشروع الأسبوع */}
       <section className="py-16 px-4" style={{background: '#f7f3e8'}}>
-        <div className="max-w-4xl mx-auto">
+        <div data-reveal className="max-w-4xl mx-auto">
           <div className="bg-white rounded-3xl shadow-xl overflow-hidden" style={{border: '1px solid #0b5d4b'}}>
             <div className="p-2 text-center text-white text-sm font-bold" style={{background: '#0b5d4b'}}>
               🌟 {locale === 'ar' ? 'مشروع الأسبوع' : locale === 'fr' ? 'Projet de la semaine' : 'Project of the Week'}
@@ -371,7 +380,7 @@ return (
       {/* ماذا صنع أطفالنا */}
       <section id="projects" className="py-16 px-4 bg-white">
         <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-10">
+          <div data-reveal className="text-center mb-10">
             <h2 className="text-3xl font-bold" style={{color: '#0b5d4b'}}>
               👨‍💻 {locale === 'ar' ? 'ماذا صنع أطفالنا؟' : locale === 'fr' ? 'Que font nos enfants?' : 'What did our children make?'}
             </h2>
@@ -382,7 +391,7 @@ return (
             </p>
           </div>
 
-          <div className="grid grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-3 gap-4 md:gap-5">
+          <div data-reveal data-reveal-stagger className="grid grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-3 gap-4 md:gap-5">
             {[
               {
                 icon: '🎮',

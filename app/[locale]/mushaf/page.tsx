@@ -1,5 +1,6 @@
 'use client';
 
+import AnimatedWords from '@/components/motion/AnimatedWords';
 import { useState } from 'react';
 import { useLocale } from 'next-intl';
 import Image from 'next/image';
@@ -84,7 +85,7 @@ const getWarshPageUrl = (page: number): string => {
 
       {/* رأس الصفحة */}
       <div className="qt-keep islamic-pattern text-center py-8 px-4">
-        <h1 className="text-3xl md:text-4xl font-bold" style={{color: '#f3eddc'}}>{t.title}</h1>
+        <h1 className="text-3xl md:text-4xl font-bold" style={{color: '#f3eddc'}}><AnimatedWords text={t.title} /></h1>
         <p className="text-sm md:text-base mt-1" style={{color: '#e6d3a0'}}>{t.subtitle}</p>
       </div>
 
@@ -135,7 +136,7 @@ const getWarshPageUrl = (page: number): string => {
     </div>
 
     {/* صورة الصفحة */}
-    <div className="bg-white rounded-xl shadow-xl overflow-hidden mb-4" style={{border: '1px solid #c9a24a', outline: '6px solid #f3eddc'}}>
+    <div className="fade-up bg-white rounded-xl shadow-xl overflow-hidden mb-4" style={{border: '1px solid #c9a24a', outline: '6px solid #f3eddc'}}>
       {imgError ? (
         <div className="text-center py-20">
           <div className="text-5xl mb-4">📖</div>
@@ -198,7 +199,7 @@ const getWarshPageUrl = (page: number): string => {
   </select>
 </div>
     {/* مصحف ورش */}
-    <div className="bg-white rounded-xl shadow-xl overflow-hidden mb-4" style={{border: '1px solid #c9a24a', outline: '6px solid #f3eddc'}}>
+    <div className="fade-up bg-white rounded-xl shadow-xl overflow-hidden mb-4" style={{border: '1px solid #c9a24a', outline: '6px solid #f3eddc'}}>
       {warshImgError ? (
         <div className="text-center py-20">
           <div className="text-5xl mb-4">📗</div>

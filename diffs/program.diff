@@ -1,0 +1,45 @@
+diff --git a/app/[locale]/program/page.tsx b/app/[locale]/program/page.tsx
+index 879e7f4..d00a298 100644
+--- a/app/[locale]/program/page.tsx
++++ b/app/[locale]/program/page.tsx
+@@ -1,5 +1,6 @@
+ 'use client';
+ 
++import AnimatedWords from '@/components/motion/AnimatedWords';
+ import { readableOn, textTone } from '@/lib/contrast';
+ import PageIcon from '@/components/shared/PageIcon';
+ import { GraduationCap } from 'lucide-react';
+@@ -74,13 +75,13 @@ export default function ProgramPage() {
+ 
+         <div className="text-center mb-12">
+           <PageIcon icon={GraduationCap} />
+-          <h1 className="text-4xl font-bold" style={{color: '#0b5d4b'}}>{t('title')}</h1>
++          <h1 className="text-4xl font-bold" style={{color: '#0b5d4b'}}><AnimatedWords text={t('title')} /></h1>
+           <p className="text-gray-400 mt-3 text-lg">{t('subtitle')}</p>
+         </div>
+ 
+         <div className="space-y-8">
+           {levels.map((lvl) => (
+-            <div key={lvl.level} className="bg-white rounded-3xl shadow-lg overflow-hidden" style={{border: `1px solid ${lvl.color}`}}>
++            <div key={lvl.level} data-reveal className="bg-white rounded-3xl shadow-lg overflow-hidden" style={{border: `1px solid ${lvl.color}`}}>
+ 
+               {/* رأس المستوى */}
+               <div className="p-6 flex items-center gap-4" style={{background: lvl.color, color: readableOn(lvl.color)}}>
+@@ -123,7 +124,7 @@ export default function ProgramPage() {
+ 
+         {/* قسم تعلم البرمجة للأطفال */}
+         <div className="mt-12 bg-white rounded-3xl p-8" style={{border: '1px solid #1f7a55'}}>
+-          <div className="text-center mb-8">
++          <div data-reveal className="text-center mb-8">
+             <div className="text-5xl mb-3">🎮</div>
+             <h2 className="text-3xl font-bold" style={{color: '#0b5d4b'}}>
+               {locale === 'ar' ? 'تعلم البرمجة بالألعاب' : locale === 'fr' ? 'Apprendre à coder en jouant' : 'Learn Coding by Playing'}
+@@ -133,7 +134,7 @@ export default function ProgramPage() {
+             </p>
+           </div>
+ 
+-          <div className="grid md:grid-cols-3 gap-6">
++          <div data-reveal data-reveal-stagger className="grid md:grid-cols-3 gap-6">
+             {[
+               {
+                 icon: '🐢',

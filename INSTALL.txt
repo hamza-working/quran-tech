@@ -1,0 +1,9 @@
+1) In the project folder run:
+      npm install gsap @gsap/react motion
+   (this adds the 3 packages to package.json and updates package-lock.json on your machine)
+
+2) Copy the files of this zip over the project (components/motion/* are new).
+   If you changed app/[locale]/layout.tsx or app/[locale]/page.tsx yourself, do not overwrite them:
+   apply the small edits listed in diffs/layout.diff and diffs/home-page.diff instead.
+
+3) npm run dev

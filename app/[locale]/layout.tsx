@@ -4,6 +4,9 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getLocale } from 'next-intl/server';
 import '../globals.css';
 import Footer from '@/components/shared/Footer';
+import ScrollProgress from '@/components/motion/ScrollProgress';
+import CardSpotlight from '@/components/motion/CardSpotlight';
+import ScrollReveal from '@/components/motion/ScrollReveal';
 
 const cairo = Cairo({
   subsets: ['arabic', 'latin'],
@@ -113,6 +116,9 @@ export default async function LocaleLayout({
       </head>
       <body className="font-cairo" suppressHydrationWarning>
         <NextIntlClientProvider messages={messages}>
+          <ScrollProgress />
+          <CardSpotlight />
+          <ScrollReveal />
           {children}
           <Footer />
         </NextIntlClientProvider>

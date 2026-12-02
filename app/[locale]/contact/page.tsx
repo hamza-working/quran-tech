@@ -1,5 +1,6 @@
 'use client';
 
+import AnimatedWords from '@/components/motion/AnimatedWords';
 import { useTranslations } from 'next-intl';
 import Navbar from '@/components/shared/Navbar';
 import PageIcon from '@/components/shared/PageIcon';
@@ -18,11 +19,11 @@ export default function ContactPage() {
         <div className="text-center mb-10">
           
           <PageIcon icon={MessageCircle} />
-          <h1 className="text-4xl font-bold" style={{color: '#0b5d4b'}}>{t('title')}</h1>
+          <h1 className="text-4xl font-bold" style={{color: '#0b5d4b'}}><AnimatedWords text={t('title')} /></h1>
           <p className="text-gray-400 mt-2">{t('subtitle')}</p>
         </div>
 
-        <div className="grid gap-5">
+        <div className="stagger-kids grid gap-5">
           <a href={whatsappUrl} target="_blank" rel="noreferrer"
             className="flex items-center gap-5 rounded-3xl p-6 transition hover:opacity-90"
             style={{background: 'linear-gradient(135deg, #25d366, #128c7e)', color: 'white', boxShadow: '0 8px 25px rgba(37,211,102,0.3)'}}>
@@ -53,7 +54,7 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <div className="mt-8 bg-white rounded-3xl p-8" style={{border: '1px solid #1f7a55'}}>
+        <div data-reveal className="mt-8 bg-white rounded-3xl p-8" style={{border: '1px solid #1f7a55'}}>
           <h2 className="text-2xl font-bold mb-6 text-center" style={{color: '#0b5d4b'}}>{t('form_title')}</h2>
           <div className="space-y-4">
             <input type="text" placeholder={t('form_name')}

@@ -229,16 +229,16 @@ html[lang='ar'] .eyebrow {
 /* ---- Motion: subtle, and respectful of user settings ---- */
 @keyframes successPop {
   0% { transform: scale(1); }
-  50% { transform: scale(1.12); }
+  50% { transform: scale(1.22); }
   100% { transform: scale(1); }
 }
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-5px); }
-  75% { transform: translateX(5px); }
+  25% { transform: translateX(-9px); }
+  75% { transform: translateX(9px); }
 }
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(28px); }
   to { opacity: 1; transform: translateY(0); }
 }
 .success-pop { animation: successPop 0.4s ease; }
@@ -289,3 +289,103 @@ html[lang='ar'] .eyebrow {
 .dark [style*="background:#fff"],
 .dark [style*="background: #fff"],
 .dark [style*="background:white"] { background-color: #12201b !important; }
+
+/* ==========================================================================
+   Motion kit (GSAP / motion): see components/motion/*
+   ========================================================================== */
+
+/* Word-by-word hero reveal (CSS only: renders on the server, no flash) */
+@keyframes wordIn {
+  from { opacity: 0; transform: translateY(30px) scale(0.94); filter: blur(10px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+.word-in {
+  display: inline-block;
+  animation: wordIn 1.05s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Soft gold spotlight that follows the pointer over every .card-premium */
+.card-premium { position: relative; isolation: isolate; }
+.card-premium::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(440px circle at var(--mx, 50%) var(--my, 50%), rgba(201, 162, 74, 0.32), transparent 64%);
+}
+@media (hover: hover) {
+  .card-premium:hover::before { opacity: 1; }
+}
+
+/* Slow turn of the brand star in the hero */
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+.spin-slow { display: inline-block; animation: spinSlow 60s linear infinite; }
+
+/* Entrance of card grids (CSS stagger: set --i on each item) */
+.stagger-item { animation: riseIn 0.75s calc(var(--i, 0) * 70ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards; } /* backwards: no frozen end-state, so hover transforms still work */
+
+/* children of .stagger-kids enter one after another without per-item markup */
+.stagger-kids > * { animation: riseIn 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.stagger-kids > *:nth-child(2) { animation-delay: 0.14s; }
+.stagger-kids > *:nth-child(3) { animation-delay: 0.28s; }
+.stagger-kids > *:nth-child(4) { animation-delay: 0.42s; }
+.stagger-kids > *:nth-child(5) { animation-delay: 0.56s; }
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(34px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes iconPop {
+  0% { opacity: 0; transform: scale(0.55) rotate(-12deg); }
+  60% { opacity: 1; transform: scale(1.1) rotate(3deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+.icon-pop { animation: iconPop 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both; }
+
+/* ---- Stronger interactions (v2) ---- */
+/* icons inside cards react when the card is hovered */
+/* clickable cards (links/buttons) lift higher and their icon reacts; reading cards stay calm */
+a.card-premium:hover, button.card-premium:hover { transform: translateY(-8px); box-shadow: var(--shadow-2xl); }
+a.card-premium svg, button.card-premium svg { transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+a.card-premium:hover svg, button.card-premium:hover svg { transform: scale(1.2) translateY(-2px); }
+
+/* shine sweep across the main buttons */
+.btn-gold, .btn-emerald { position: relative; overflow: hidden; isolation: isolate; }
+.btn-gold::after, .btn-emerald::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  transform: translateX(-130%);
+  transition: transform 0.8s ease;
+}
+.btn-gold:hover::after, .btn-emerald:hover::after { transform: translateX(130%); }
+
+/* growing gold underline on navigation links */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0.75rem;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background: #c9a24a;
+  transform: scaleX(0);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.nav-link:hover::after { transform: scaleX(1); }
+
+/* the header slides down on load; the hero star breathes */
+@keyframes navIn { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+nav.sticky { animation: navIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes glowPulse {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(201, 162, 74, 0.25)); }
+  50% { filter: drop-shadow(0 0 18px rgba(201, 162, 74, 0.75)); }
+}
+.spin-slow { animation: spinSlow 40s linear infinite, glowPulse 4s ease-in-out infinite; }

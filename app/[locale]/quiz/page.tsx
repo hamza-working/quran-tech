@@ -1,5 +1,8 @@
 'use client';
 
+import PageIcon from '@/components/shared/PageIcon';
+import { Brain } from 'lucide-react';
+import AnimatedWords from '@/components/motion/AnimatedWords';
 import { useState } from 'react';
 import { useLocale } from 'next-intl';
 import Navbar from '@/components/shared/Navbar';
@@ -468,8 +471,8 @@ const handleNext = () => {
       <div className="max-w-2xl mx-auto px-4 py-12">
 
         <div className="text-center mb-8">
-          <div className="text-5xl mb-3">🧠</div>
-          <h1 className="text-3xl font-bold" style={{color: '#0b5d4b'}}>{t.title}</h1>
+          <PageIcon icon={Brain} />
+          <h1 className="text-3xl font-bold" style={{color: '#0b5d4b'}}><AnimatedWords text={t.title} /></h1>
           <p className="text-gray-400 mt-2">{t.subtitle}</p>
         </div>
 
@@ -491,7 +494,7 @@ const handleNext = () => {
         </div>
 
         {/* بطاقة السؤال */}
-        <div className="bg-white rounded-3xl shadow-xl p-8" style={{border: `1px solid ${categoryColors[currentQuestion.category]}`}}>
+        <div key={currentIndex} className="fade-up bg-white rounded-3xl shadow-xl p-8" style={{border: `1px solid ${categoryColors[currentQuestion.category]}`}}>
 
           {/* رأس السؤال */}
           <div className="flex items-center justify-between mb-6">
@@ -540,8 +543,8 @@ const handleNext = () => {
                   <button
                     key={i}
                     onClick={() => handleAnswer(option)}
-                    className="p-4 rounded-2xl font-bold text-sm transition hover:opacity-90"
-                    style={{background: bg, border: `1.5px solid ${border}`, color}}
+                    className="stagger-item p-4 rounded-2xl font-bold text-sm transition hover:opacity-90"
+                    style={{background: bg, border: `1.5px solid ${border}`, color, '--i': i} as React.CSSProperties}
                   >
                     {option}
                   </button>
@@ -550,7 +553,7 @@ const handleNext = () => {
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-4">
-              {[true, false].map((val) => {
+              {[true, false].map((val, vi) => {
                 let bg = 'white';
                 let border = '#cfe0d6';
                 let color = '#0b5d4b';
@@ -567,8 +570,8 @@ const handleNext = () => {
                   <button
                     key={String(val)}
                     onClick={() => handleAnswer(val)}
-                    className="p-5 rounded-2xl font-bold text-lg transition hover:opacity-90"
-                    style={{background: bg, border: `1.5px solid ${border}`, color}}
+                    className="stagger-item p-5 rounded-2xl font-bold text-lg transition hover:opacity-90"
+                    style={{background: bg, border: `1.5px solid ${border}`, color, '--i': vi} as React.CSSProperties}
                   >
                     {val ? t.true : t.false}
                   </button>
@@ -580,7 +583,7 @@ const handleNext = () => {
           {/* رسالة الإجابة */}
           {isAnswered && (
             <div
-              className="mt-6 p-4 rounded-2xl text-center font-bold text-lg"
+              className={`mt-6 p-4 rounded-2xl text-center font-bold text-lg ${selectedAnswer === currentQuestion[locale].answer ? 'success-pop' : 'shake'}`}
               style={{
                 background: selectedAnswer === currentQuestion[locale].answer ? '#dcfce7' : '#fee2e2',
                 color: selectedAnswer === currentQuestion[locale].answer ? '#16a34a' : '#dc2626',
