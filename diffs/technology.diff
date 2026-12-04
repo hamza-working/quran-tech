@@ -1,21 +1,23 @@
 diff --git a/app/[locale]/technology/page.tsx b/app/[locale]/technology/page.tsx
-index bf12465..45f4d78 100644
+index bf12465..1332f44 100644
 --- a/app/[locale]/technology/page.tsx
 +++ b/app/[locale]/technology/page.tsx
-@@ -1,5 +1,6 @@
+@@ -1,5 +1,8 @@
  'use client';
  
++import PageIcon from '@/components/shared/PageIcon';
++import { Cpu } from 'lucide-react';
 +import AnimatedWords from '@/components/motion/AnimatedWords';
  import { useState } from 'react';
  import { useLocale } from 'next-intl';
  import Navbar from '@/components/shared/Navbar';
-@@ -224,22 +225,24 @@ export default function TechnologyPage() {
+@@ -224,22 +227,24 @@ export default function TechnologyPage() {
        <div className="max-w-6xl mx-auto px-4 py-12">
  
          <div className="text-center mb-10">
 -          <div className="text-5xl mb-3">💻</div>
 -          <h1 className="text-3xl font-bold" style={{color: '#0b5d4b'}}>{t.title}</h1>
-+          <div className="icon-pop text-5xl mb-3">💻</div>
++          <PageIcon icon={Cpu} />
 +          <h1 className="text-3xl font-bold" style={{color: '#0b5d4b'}}><AnimatedWords text={t.title} /></h1>
            <p className="text-gray-400 mt-2">{t.subtitle}</p>
          </div>
@@ -42,7 +44,7 @@ index bf12465..45f4d78 100644
              >
                <div className="text-3xl mb-1">{section.icon}</div>
                <div className="text-xs">
-@@ -263,11 +266,12 @@ export default function TechnologyPage() {
+@@ -263,11 +268,12 @@ export default function TechnologyPage() {
                  <button
                    key={i}
                    onClick={() => setActiveLesson(i)}
@@ -57,7 +59,7 @@ index bf12465..45f4d78 100644
                  >
                    <span className="text-2xl">{lesson.icon}</span>
                    <span className="text-sm font-bold" style={{color: activeLesson === i ? currentSection.color : '#374151'}}>
-@@ -280,7 +284,7 @@ export default function TechnologyPage() {
+@@ -280,7 +286,7 @@ export default function TechnologyPage() {
  
            {/* محتوى الدرس */}
            <div className="md:col-span-2">

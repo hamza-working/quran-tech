@@ -1,5 +1,7 @@
 'use client';
 
+import PageIcon from '@/components/shared/PageIcon';
+import { Trophy } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useLocale } from 'next-intl';
 import { useRouter } from 'next/navigation';
@@ -124,7 +126,7 @@ export default function DashboardPage() {
 
         {/* ترحيب */}
         <div className="text-center mb-10">
-          <div className="text-6xl mb-4">🏆</div>
+          <PageIcon icon={Trophy} />
           <h1 className="text-3xl font-bold" style={{color: '#0b5d4b'}}>
             {t.hello} {profile.name}! 👋
           </h1>

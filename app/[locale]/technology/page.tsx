@@ -1,5 +1,7 @@
 'use client';
 
+import PageIcon from '@/components/shared/PageIcon';
+import { Cpu } from 'lucide-react';
 import AnimatedWords from '@/components/motion/AnimatedWords';
 import { useState } from 'react';
 import { useLocale } from 'next-intl';
@@ -225,7 +227,7 @@ export default function TechnologyPage() {
       <div className="max-w-6xl mx-auto px-4 py-12">
 
         <div className="text-center mb-10">
-          <div className="icon-pop text-5xl mb-3">💻</div>
+          <PageIcon icon={Cpu} />
           <h1 className="text-3xl font-bold" style={{color: '#0b5d4b'}}><AnimatedWords text={t.title} /></h1>
           <p className="text-gray-400 mt-2">{t.subtitle}</p>
         </div>

@@ -1,5 +1,7 @@
 'use client';
 
+import PageIcon from '@/components/shared/PageIcon';
+import { BookOpenText } from 'lucide-react';
 import AnimatedWords from '@/components/motion/AnimatedWords';
 import { useState } from 'react';
 import { useLocale } from 'next-intl';
@@ -139,7 +141,7 @@ const getWarshPageUrl = (page: number): string => {
     <div className="fade-up bg-white rounded-xl shadow-xl overflow-hidden mb-4" style={{border: '1px solid #c9a24a', outline: '6px solid #f3eddc'}}>
       {imgError ? (
         <div className="text-center py-20">
-          <div className="text-5xl mb-4">📖</div>
+          <PageIcon icon={BookOpenText} />
           <p style={{color: '#0b5d4b'}}>
             {locale === 'ar' ? 'الصفحة غير متوفرة' : 'Page not available'}
           </p>
@@ -202,7 +204,7 @@ const getWarshPageUrl = (page: number): string => {
     <div className="fade-up bg-white rounded-xl shadow-xl overflow-hidden mb-4" style={{border: '1px solid #c9a24a', outline: '6px solid #f3eddc'}}>
       {warshImgError ? (
         <div className="text-center py-20">
-          <div className="text-5xl mb-4">📗</div>
+          <PageIcon icon={BookOpenText} />
           <p style={{color: '#0b5d4b'}}>
             {locale === 'ar' ? 'الصفحة غير متوفرة' : 'Page not available'}
           </p>

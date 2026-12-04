@@ -1,5 +1,7 @@
 'use client';
 
+import PageIcon from '@/components/shared/PageIcon';
+import { Settings } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLocale } from 'next-intl';
@@ -58,7 +60,7 @@ export default function AdminPage() {
 
         {/* رأس الصفحة */}
         <div className="text-center mb-10">
-          <div className="text-5xl mb-3">⚙️</div>
+          <PageIcon icon={Settings} />
           <h1 className="text-3xl font-bold" style={{color: '#0b5d4b'}}>لوحة تحكم المشرف</h1>
           <p className="text-gray-400 mt-2">إدارة الأطفال المسجلين ومتابعة تقدمهم</p>
         </div>

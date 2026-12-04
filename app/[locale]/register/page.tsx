@@ -1,5 +1,7 @@
 'use client';
 
+import PageIcon from '@/components/shared/PageIcon';
+import { KeyRound, Sparkles } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { useRouter } from 'next/navigation';
@@ -128,7 +130,7 @@ if (!mounted || checking) return null;
 
         <div className="bg-white rounded-3xl shadow-xl p-8" style={{border: '1px solid #1f7a55'}}>
           <div className="text-center mb-8">
-            <div className="text-6xl mb-3">{isLogin ? '🔑' : '🌟'}</div>
+            <PageIcon icon={isLogin ? KeyRound : Sparkles} />
             <h1 className="text-3xl font-bold" style={{color: '#0b5d4b'}}>
               {isLogin ? t('login_title') : t('title')}
             </h1>
