@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mv } from './level';
 
 /**
  * Global, attribute-driven scroll reveal (GSAP + ScrollTrigger).
@@ -19,19 +20,23 @@ export default function ScrollReveal() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     gsap.registerPlugin(ScrollTrigger);
     const vh = window.innerHeight;
+    const dist = mv('--m-reveal-y', 32);
+    const from = mv('--m-reveal-s', 0.985);
+    const dur = mv('--m-reveal-dur', 0.9);
+    const step = mv('--m-reveal-step', 0.09);
 
     const ctx = gsap.context(() => {
       document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
         if (el.getBoundingClientRect().top < vh * 0.92) return;
         const targets = el.hasAttribute('data-reveal-stagger') ? Array.from(el.children) : [el];
-        gsap.set(targets, { opacity: 0, y: 56, scale: 0.96 });
+        gsap.set(targets, { opacity: 0, y: dist, scale: from });
         gsap.to(targets, {
           opacity: 1,
           y: 0,
           scale: 1,
-          duration: 1.2,
-          ease: 'power4.out',
-          stagger: 0.14,
+          duration: dur,
+          ease: 'power3.out',
+          stagger: step,
           clearProps: 'transform,opacity', // give control back to CSS (hover transforms etc.)
           scrollTrigger: { trigger: el, start: 'top 86%', once: true },
         });

@@ -10,6 +10,7 @@ import AnimatedWords from '@/components/motion/AnimatedWords';
 import FloatingOrnaments from '@/components/motion/FloatingOrnaments';
 import Magnetic from '@/components/motion/Magnetic';
 import CountUp from '@/components/motion/CountUp';
+import FaqSection from '@/components/home/FaqSection';
 
 export default function HomePage() {
   const t = useTranslations('home');
@@ -476,7 +477,8 @@ return (
           </div>
         </div>
       </section>
-
+      {/* الأسئلة الشائعة */}
+      <FaqSection locale={locale} />
       {/* نافذة تفاصيل المشروع */}
 {selectedProject !== null && (
   <div

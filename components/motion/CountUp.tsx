@@ -3,9 +3,10 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { mv } from './level';
 
 /** "+50", "114", "3" … counts up from 0 when it scrolls into view. The final value is what the server renders. */
-export default function CountUp({ value, duration = 2.4 }: { value: string; duration?: number }) {
+export default function CountUp({ value, duration }: { value: string; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -24,7 +25,7 @@ export default function CountUp({ value, duration = 2.4 }: { value: string; dura
       render();
       gsap.to(state, {
         v: end,
-        duration,
+        duration: duration ?? mv('--m-count-dur', 1.8),
         ease: 'power2.out',
         onUpdate: render,
         scrollTrigger: { trigger: el, start: 'top 92%', once: true },

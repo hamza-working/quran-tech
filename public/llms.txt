@@ -1,0 +1,20 @@
+# القرآن والتكنولوجيا — Quran & Technology
+
+> Educational platform in Morocco combining Quran memorization (Hafs and Warsh, tajweed) with technology learning (Scratch, micro:bit robotics, introductory AI) for children aged 6 to 12. Available in Arabic (default), French and English.
+
+## Core pages
+- [Program — three levels (ages 6–8, 8–10, 10–12)](https://quran-techn.netlify.app/en/program)
+- [FAQ](https://quran-techn.netlify.app/en/faq)
+- [Mushaf — Hafs and Warsh recitations](https://quran-techn.netlify.app/en/mushaf)
+- [Tajweed with examples and audio](https://quran-techn.netlify.app/en/tajweed)
+- [Learn Islam — pillars of Islam and prayer, daily adhkar](https://quran-techn.netlify.app/en/islam)
+- [Technology for kids](https://quran-techn.netlify.app/en/technology)
+- [Contact](https://quran-techn.netlify.app/en/contact)
+
+## Other languages
+- Arabic: https://quran-techn.netlify.app/ar
+- French: https://quran-techn.netlify.app/fr
+
+## Facts
+- Levels: Level 1 (6–8): short surahs, intro programming. Level 2 (8–10): Juz Amma, basic tajweed, Scratch, micro:bit. Level 3 (10–12): Juz Tabarak, full tajweed, simple app, AI introduction.
+- Creator: Alioui Hamza (عليوي حمزة). Location: Morocco.

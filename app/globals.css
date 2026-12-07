@@ -226,19 +226,56 @@ html[lang='ar'] .eyebrow {
   line-height: 2.1;
 }
 
+
+/* ==========================================================================
+   MOTION LEVEL — one place to tune every animation of the site.
+   <html data-motion="calm"> (default) · "strong". Both CSS and GSAP read these variables.
+   ========================================================================== */
+:root {
+  /* CSS animations */
+  --m-fade: 12px;            /* .fade-up distance */
+  --m-word-y: 14px; --m-word-s: 0.98; --m-blur: 5px; --m-word-dur: 0.85s; --m-word-step: 80ms;
+  --m-rise: 18px; --m-rise-s: 0.98; --m-rise-dur: 0.6s; --m-step: 45ms; --m-kids: 0.08s;
+  --m-lift: -4px; --m-lift-shadow: var(--shadow-xl); --m-icon-scale: 1.1;
+  --m-spot: 0.2; --m-spot-r: 340px; --m-shine: 0.3;
+  --m-nav: none; --m-glow-a: 0.4; --m-glow-r: 10px; --m-spin: 60s;
+  --m-pop: 1.12; --m-shake: 5px;
+  --m-progress-h: 3px; --m-progress-glow: 0 0 6px rgba(201, 162, 74, 0.5);
+  --m-extra-display: none;   /* extra stars and gold dust in the hero */
+  /* read by GSAP (numbers only) */
+  --m-reveal-y: 32; --m-reveal-s: 0.985; --m-reveal-dur: 0.9; --m-reveal-step: 0.09;
+  --m-count-dur: 1.8; --m-magnet: 0.3;
+  --m-orn-scroll: 22; --m-orn-pointer: 0.35; --m-orn-speed: 1.5; --m-orn-float: 12;
+}
+html[data-motion='strong'] {
+  --m-fade: 28px;
+  --m-word-y: 30px; --m-word-s: 0.94; --m-blur: 10px; --m-word-dur: 1.05s; --m-word-step: 120ms;
+  --m-rise: 34px; --m-rise-s: 0.94; --m-rise-dur: 0.75s; --m-step: 70ms; --m-kids: 0.14s;
+  --m-lift: -8px; --m-lift-shadow: var(--shadow-2xl); --m-icon-scale: 1.2;
+  --m-spot: 0.32; --m-spot-r: 440px; --m-shine: 0.55;
+  --m-nav: navIn; --m-glow-a: 0.75; --m-glow-r: 18px; --m-spin: 40s;
+  --m-pop: 1.22; --m-shake: 9px;
+  --m-progress-h: 4px; --m-progress-glow: 0 0 12px rgba(201, 162, 74, 0.7);
+  --m-extra-display: block;
+  --m-reveal-y: 56; --m-reveal-s: 0.96; --m-reveal-dur: 1.2; --m-reveal-step: 0.14;
+  --m-count-dur: 2.4; --m-magnet: 0.42;
+  --m-orn-scroll: 34; --m-orn-pointer: 1; --m-orn-speed: 1; --m-orn-float: 20;
+}
+[data-extra] { display: var(--m-extra-display); }
+
 /* ---- Motion: subtle, and respectful of user settings ---- */
 @keyframes successPop {
   0% { transform: scale(1); }
-  50% { transform: scale(1.22); }
+  50% { transform: scale(var(--m-pop)); }
   100% { transform: scale(1); }
 }
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-9px); }
-  75% { transform: translateX(9px); }
+  25% { transform: translateX(calc(var(--m-shake) * -1)); }
+  75% { transform: translateX(var(--m-shake)); }
 }
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(28px); }
+  from { opacity: 0; transform: translateY(var(--m-fade)); }
   to { opacity: 1; transform: translateY(0); }
 }
 .success-pop { animation: successPop 0.4s ease; }
@@ -296,12 +333,13 @@ html[lang='ar'] .eyebrow {
 
 /* Word-by-word hero reveal (CSS only: renders on the server, no flash) */
 @keyframes wordIn {
-  from { opacity: 0; transform: translateY(30px) scale(0.94); filter: blur(10px); }
+  from { opacity: 0; transform: translateY(var(--m-word-y)) scale(var(--m-word-s)); filter: blur(var(--m-blur)); }
   to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
 }
 .word-in {
   display: inline-block;
-  animation: wordIn 1.05s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: wordIn var(--m-word-dur) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--d, 0ms) + var(--w, 0) * var(--m-word-step));
 }
 
 /* Soft gold spotlight that follows the pointer over every .card-premium */
@@ -315,7 +353,7 @@ html[lang='ar'] .eyebrow {
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.3s ease;
-  background: radial-gradient(440px circle at var(--mx, 50%) var(--my, 50%), rgba(201, 162, 74, 0.32), transparent 64%);
+  background: radial-gradient(var(--m-spot-r) circle at var(--mx, 50%) var(--my, 50%), rgba(201, 162, 74, var(--m-spot)), transparent 64%);
 }
 @media (hover: hover) {
   .card-premium:hover::before { opacity: 1; }
@@ -326,17 +364,17 @@ html[lang='ar'] .eyebrow {
 .spin-slow { display: inline-block; animation: spinSlow 60s linear infinite; }
 
 /* Entrance of card grids (CSS stagger: set --i on each item) */
-.stagger-item { animation: riseIn 0.75s calc(var(--i, 0) * 70ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards; } /* backwards: no frozen end-state, so hover transforms still work */
+.stagger-item { animation: riseIn var(--m-rise-dur) calc(var(--i, 0) * var(--m-step)) cubic-bezier(0.2, 0.8, 0.2, 1) backwards; } /* backwards: no frozen end-state, so hover transforms still work */
 
 /* children of .stagger-kids enter one after another without per-item markup */
-.stagger-kids > * { animation: riseIn 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
-.stagger-kids > *:nth-child(2) { animation-delay: 0.14s; }
-.stagger-kids > *:nth-child(3) { animation-delay: 0.28s; }
-.stagger-kids > *:nth-child(4) { animation-delay: 0.42s; }
-.stagger-kids > *:nth-child(5) { animation-delay: 0.56s; }
+.stagger-kids > * { animation: riseIn var(--m-rise-dur) cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.stagger-kids > *:nth-child(2) { animation-delay: var(--m-kids); }
+.stagger-kids > *:nth-child(3) { animation-delay: calc(var(--m-kids) * 2); }
+.stagger-kids > *:nth-child(4) { animation-delay: calc(var(--m-kids) * 3); }
+.stagger-kids > *:nth-child(5) { animation-delay: calc(var(--m-kids) * 4); }
 
 @keyframes riseIn {
-  from { opacity: 0; transform: translateY(34px) scale(0.94); }
+  from { opacity: 0; transform: translateY(var(--m-rise)) scale(var(--m-rise-s)); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
@@ -350,9 +388,9 @@ html[lang='ar'] .eyebrow {
 /* ---- Stronger interactions (v2) ---- */
 /* icons inside cards react when the card is hovered */
 /* clickable cards (links/buttons) lift higher and their icon reacts; reading cards stay calm */
-a.card-premium:hover, button.card-premium:hover { transform: translateY(-8px); box-shadow: var(--shadow-2xl); }
+a.card-premium:hover, button.card-premium:hover { transform: translateY(var(--m-lift)); box-shadow: var(--m-lift-shadow); }
 a.card-premium svg, button.card-premium svg { transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
-a.card-premium:hover svg, button.card-premium:hover svg { transform: scale(1.2) translateY(-2px); }
+a.card-premium:hover svg, button.card-premium:hover svg { transform: scale(var(--m-icon-scale)); }
 
 /* shine sweep across the main buttons */
 .btn-gold, .btn-emerald { position: relative; overflow: hidden; isolation: isolate; }
@@ -361,7 +399,7 @@ a.card-premium:hover svg, button.card-premium:hover svg { transform: scale(1.2) 
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, var(--m-shine)) 50%, transparent 70%);
   transform: translateX(-130%);
   transition: transform 0.8s ease;
 }
@@ -383,9 +421,14 @@ a.card-premium:hover svg, button.card-premium:hover svg { transform: scale(1.2) 
 
 /* the header slides down on load; the hero star breathes */
 @keyframes navIn { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-nav.sticky { animation: navIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-@keyframes glowPulse {
-  0%, 100% { filter: drop-shadow(0 0 4px rgba(201, 162, 74, 0.25)); }
-  50% { filter: drop-shadow(0 0 18px rgba(201, 162, 74, 0.75)); }
+nav.sticky {
+  animation-name: var(--m-nav);
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation-fill-mode: both;
 }
-.spin-slow { animation: spinSlow 40s linear infinite, glowPulse 4s ease-in-out infinite; }
+@keyframes glowPulse {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(201, 162, 74, 0.2)); }
+  50% { filter: drop-shadow(0 0 var(--m-glow-r) rgba(201, 162, 74, var(--m-glow-a))); }
+}
+.spin-slow { animation: spinSlow var(--m-spin) linear infinite, glowPulse 5s ease-in-out infinite; }

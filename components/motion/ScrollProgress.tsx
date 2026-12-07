@@ -11,8 +11,8 @@ export default function ScrollProgress() {
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed top-0 inset-x-0 h-[4px] z-[60] pointer-events-none"
-      style={{ scaleX, transformOrigin: rtl ? '100% 50%' : '0% 50%', background: 'linear-gradient(90deg, #c9a24a, #e6d3a0, #1f7a55)', boxShadow: '0 0 12px rgba(201,162,74,0.7)' }}
+      className="fixed top-0 inset-x-0 z-[60] pointer-events-none"
+      style={{ scaleX, height: 'var(--m-progress-h)', boxShadow: 'var(--m-progress-glow)', transformOrigin: rtl ? '100% 50%' : '0% 50%', background: 'linear-gradient(90deg, #c9a24a, #e6d3a0, #1f7a55)' }}
     />
   );
 }

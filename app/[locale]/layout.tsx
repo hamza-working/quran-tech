@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 import { Cairo, Amiri, Cormorant_Garamond } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, getLocale } from 'next-intl/server';
+import { getMessages } from 'next-intl/server';
 import '../globals.css';
 import Footer from '@/components/shared/Footer';
 import ScrollProgress from '@/components/motion/ScrollProgress';
 import CardSpotlight from '@/components/motion/CardSpotlight';
 import ScrollReveal from '@/components/motion/ScrollReveal';
+import JsonLd from '@/components/seo/JsonLd';
+import { BASE_URL, localizedAlternates, normalizeLocale } from '@/lib/seo';
 
 const cairo = Cairo({
   subsets: ['arabic', 'latin'],
@@ -27,8 +29,8 @@ const cormorant = Cormorant_Garamond({
   variable: '--font-cormorant',
 });
 
-export async function generateMetadata(): Promise<Metadata> {
-  const locale = await getLocale();
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const locale = normalizeLocale((await params).locale);
 
   const titles = {
     ar: 'القرآن والتكنولوجيا — تعلم القرآن والبرمجة للأطفال',
@@ -48,50 +50,37 @@ export async function generateMetadata(): Promise<Metadata> {
     en: 'Quran, technology, children, Morocco, programming, robotics, AI, memorization, tajweed, Scratch',
   };
 
+  const ogLocale = { ar: 'ar_MA', fr: 'fr_MA', en: 'en_US' }[locale];
+
   return {
-    title: titles[locale as keyof typeof titles] || titles.ar,
-    description: descriptions[locale as keyof typeof descriptions] || descriptions.ar,
-    keywords: keywords[locale as keyof typeof keywords] || keywords.ar,
+    metadataBase: new URL(BASE_URL),
+    title: titles[locale],
+    description: descriptions[locale],
+    keywords: keywords[locale],
     authors: [{ name: 'عليوي حمزة' }],
     creator: 'عليوي حمزة',
     publisher: 'القرآن والتكنولوجيا',
     robots: {
       index: true,
       follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-      },
+      googleBot: { index: true, follow: true },
     },
     openGraph: {
       type: 'website',
-      locale: locale,
-      url: 'https://quran-techn.netlify.app',
+      locale: ogLocale,
+      url: `${BASE_URL}/${locale}`,
       siteName: 'القرآن والتكنولوجيا',
-      title: titles[locale as keyof typeof titles] || titles.ar,
-      description: descriptions[locale as keyof typeof descriptions] || descriptions.ar,
-      images: [
-        {
-          url: 'https://quran-techn.netlify.app/og-image.png',
-          width: 1200,
-          height: 630,
-          alt: 'القرآن والتكنولوجيا',
-        },
-      ],
+      title: titles[locale],
+      description: descriptions[locale],
+      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'القرآن والتكنولوجيا' }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: titles[locale as keyof typeof titles] || titles.ar,
-      description: descriptions[locale as keyof typeof descriptions] || descriptions.ar,
+      title: titles[locale],
+      description: descriptions[locale],
     },
-    alternates: {
-      canonical: 'https://quran-techn.netlify.app',
-      languages: {
-        'ar': 'https://quran-techn.netlify.app/ar',
-        'fr': 'https://quran-techn.netlify.app/fr',
-        'en': 'https://quran-techn.netlify.app/en',
-      },
-    },
+    // Home-page canonical/hreflang; each route layout overrides this with its own path.
+    alternates: localizedAlternates(locale),
   };
 }
 
@@ -102,19 +91,50 @@ export default async function LocaleLayout({
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
+  const locale = normalizeLocale((await params).locale);
   const messages = await getMessages();
+  const descriptionsForSchema = {
+    ar: 'منصة تعليمية في المغرب تجمع بين حفظ القرآن الكريم وتعلم البرمجة والروبوتيكس والذكاء الاصطناعي للأطفال من 6 إلى 12 سنة.',
+    fr: 'Plateforme éducative au Maroc combinant mémorisation du Coran, programmation, robotique et IA pour les enfants de 6 à 12 ans.',
+    en: 'Educational platform in Morocco combining Quran memorization with programming, robotics and AI for children aged 6 to 12.',
+  };
   const isRTL = locale === 'ar';
 
   return (
-    <html lang={locale} dir={isRTL ? 'rtl' : 'ltr'} className={`${cairo.variable} ${amiri.variable} ${cormorant.variable}`}>
+    <html lang={locale} dir={isRTL ? 'rtl' : 'ltr'} data-motion="calm" className={`${cairo.variable} ${amiri.variable} ${cormorant.variable}`}>
       <head>
         <meta name="google-site-verification" content="38pkk5hCr98IRpZMrmID4wRVjjmU0yD2m7B5nKpUIGw" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#0b5d4b" />
-        <link rel="canonical" href="https://quran-techn.netlify.app" />
       </head>
       <body className="font-cairo" suppressHydrationWarning>
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': 'EducationalOrganization',
+                '@id': `${BASE_URL}/#organization`,
+                name: 'القرآن والتكنولوجيا',
+                alternateName: ['Quran & Technology', 'Coran & Technologie'],
+                url: BASE_URL,
+                description: descriptionsForSchema[locale],
+                areaServed: { '@type': 'Country', name: 'Morocco' },
+                founder: { '@type': 'Person', name: 'عليوي حمزة' },
+                audience: { '@type': 'EducationalAudience', educationalRole: 'student', suggestedMinAge: 6, suggestedMaxAge: 12 },
+                knowsLanguage: ['ar', 'fr', 'en'],
+              },
+              {
+                '@type': 'WebSite',
+                '@id': `${BASE_URL}/#website`,
+                url: BASE_URL,
+                name: 'القرآن والتكنولوجيا',
+                inLanguage: ['ar', 'fr', 'en'],
+                publisher: { '@id': `${BASE_URL}/#organization` },
+              },
+            ],
+          }}
+        />
         <NextIntlClientProvider messages={messages}>
           <ScrollProgress />
           <CardSpotlight />
