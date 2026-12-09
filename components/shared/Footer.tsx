@@ -24,7 +24,7 @@ export default function Footer() {
 
   return (
     <footer className="qt-keep islamic-pattern text-white mt-0">
-      <div data-reveal data-reveal-stagger className="max-w-6xl mx-auto px-5 py-12 flex flex-col items-center text-center gap-6">
+      <div className="max-w-6xl mx-auto px-5 py-12 flex flex-col items-center text-center gap-6">
         <div className="flex items-center gap-3">
           <Logo size={34} />
           <span className="text-xl font-bold" style={{ color: '#e6d3a0', fontFamily: 'var(--qt-font-display)' }}>{brand}</span>
